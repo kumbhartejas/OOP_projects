@@ -1,3 +1,4 @@
+
 import pandas as pd
 
 class TicTacToe:
@@ -10,7 +11,6 @@ class TicTacToe:
         ])
 
         self.user_input()
-        self.check_winner()
 
     def display_board(self):
         print(self.df.to_string(index=False, header=False))
@@ -26,92 +26,109 @@ class TicTacToe:
 
         self.display_board()
 
-        for i in range(4):
+        for i in range(5):
 
             input1 = int(input("Player 1 (X): "))
 
             match input1:
                 case 1:
-                    self.df.loc[0, 0] = "X"
+                    row, col = 0, 0
                 case 2:
-                    self.df.loc[0, 1] = "X"
+                    row, col = 0, 1
                 case 3:
-                    self.df.loc[0, 2] = "X"
+                    row, col = 0, 2
                 case 4:
-                    self.df.loc[1, 0] = "X"
+                    row, col = 1, 0
                 case 5:
-                    self.df.loc[1, 1] = "X"
+                    row, col = 1, 1
                 case 6:
-                    self.df.loc[1, 2] = "X"
+                    row, col = 1, 2
                 case 7:
-                    self.df.loc[2, 0] = "X"
+                    row, col = 2, 0
                 case 8:
-                    self.df.loc[2, 1] = "X"
+                    row, col = 2, 1
                 case 9:
-                    self.df.loc[2, 2] = "X"
+                    row, col = 2, 2
                 case _:
                     print("Invalid Input")
+                    continue
+
+            if self.df.loc[row, col] != "-":
+                print("Position Already Occupied")
+                continue
+
+            self.df.loc[row, col] = "X"
 
             self.display_board()
+
+            if self.check_winner("X"):
+                print("Player 1 Wins")
+                return
+
+            if i == 4:
+                break
 
             input2 = int(input("Player 2 (O): "))
 
             match input2:
                 case 1:
-                    self.df.loc[0, 0] = "O"
+                    row, col = 0, 0
                 case 2:
-                    self.df.loc[0, 1] = "O"
+                    row, col = 0, 1
                 case 3:
-                    self.df.loc[0, 2] = "O"
+                    row, col = 0, 2
                 case 4:
-                    self.df.loc[1, 0] = "O"
+                    row, col = 1, 0
                 case 5:
-                    self.df.loc[1, 1] = "O"
+                    row, col = 1, 1
                 case 6:
-                    self.df.loc[1, 2] = "O"
+                    row, col = 1, 2
                 case 7:
-                    self.df.loc[2, 0] = "O"
+                    row, col = 2, 0
                 case 8:
-                    self.df.loc[2, 1] = "O"
+                    row, col = 2, 1
                 case 9:
-                    self.df.loc[2, 2] = "O"
+                    row, col = 2, 2
                 case _:
                     print("Invalid Input")
+                    continue
+
+            if self.df.loc[row, col] != "-":
+                print("Position Already Occupied")
+                continue
+
+            self.df.loc[row, col] = "O"
 
             self.display_board()
 
-    def check_winner(self):
+            if self.check_winner("O"):
+                print("Player 2 Wins")
+                return
+
+        print("Match Draw!")
+
+    def check_winner(self, player):
 
         df = self.df
 
-        # Player 1
+        # Rows
         if (
-            (df.loc[0,0]=="X" and df.loc[0,1]=="X" and df.loc[0,2]=="X") or
-            (df.loc[1,0]=="X" and df.loc[1,1]=="X" and df.loc[1,2]=="X") or
-            (df.loc[2,0]=="X" and df.loc[2,1]=="X" and df.loc[2,2]=="X") or
-            (df.loc[0,0]=="X" and df.loc[1,0]=="X" and df.loc[2,0]=="X") or
-            (df.loc[0,1]=="X" and df.loc[1,1]=="X" and df.loc[2,1]=="X") or
-            (df.loc[0,2]=="X" and df.loc[1,2]=="X" and df.loc[2,2]=="X") or
-            (df.loc[0,0]=="X" and df.loc[1,1]=="X" and df.loc[2,2]=="X") or
-            (df.loc[0,2]=="X" and df.loc[1,1]=="X" and df.loc[2,0]=="X")
-        ):
-            print("Player 1 Wins")
+            (df.loc[0,0] == player and df.loc[0,1] == player and df.loc[0,2] == player) or
+            (df.loc[1,0] == player and df.loc[1,1] == player and df.loc[1,2] == player) or
+            (df.loc[2,0] == player and df.loc[2,1] == player and df.loc[2,2] == player) or
 
-        # Player 2
-        elif (
-            (df.loc[0,0]=="O" and df.loc[0,1]=="O" and df.loc[0,2]=="O") or
-            (df.loc[1,0]=="O" and df.loc[1,1]=="O" and df.loc[1,2]=="O") or
-            (df.loc[2,0]=="O" and df.loc[2,1]=="O" and df.loc[2,2]=="O") or
-            (df.loc[0,0]=="O" and df.loc[1,0]=="O" and df.loc[2,0]=="O") or
-            (df.loc[0,1]=="O" and df.loc[1,1]=="O" and df.loc[2,1]=="O") or
-            (df.loc[0,2]=="O" and df.loc[1,2]=="O" and df.loc[2,2]=="O") or
-            (df.loc[0,0]=="O" and df.loc[1,1]=="O" and df.loc[2,2]=="O") or
-            (df.loc[0,2]=="O" and df.loc[1,1]=="O" and df.loc[2,0]=="O")
-        ):
-            print("Player 2 Wins")
+            # Columns
+            (df.loc[0,0] == player and df.loc[1,0] == player and df.loc[2,0] == player) or
+            (df.loc[0,1] == player and df.loc[1,1] == player and df.loc[2,1] == player) or
+            (df.loc[0,2] == player and df.loc[1,2] == player and df.loc[2,2] == player) or
 
-        else:
-            print("No Winner Yet")
+            # Diagonals
+            (df.loc[0,0] == player and df.loc[1,1] == player and df.loc[2,2] == player) or
+            (df.loc[0,2] == player and df.loc[1,1] == player and df.loc[2,0] == player)
+        ):
+            return True
+
+        return False
 
 
 obj = TicTacToe()
